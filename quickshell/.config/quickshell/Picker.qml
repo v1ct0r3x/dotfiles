@@ -143,9 +143,19 @@ PanelWindow {
 
         const item = results[index];
         if (item.kind === "app") {
-            // In Quickshell 0.3.2 this intentionally does not open a terminal
-            // for DesktopEntry.runInTerminal entries.
-            item.entry.execute();
+            if (item.entry.runInTerminal && item.entry.command && item.entry.command.length > 0) {
+                let args = ["rio"];
+                if (item.entry.workingDirectory && item.entry.workingDirectory.length > 0) {
+                    args.push("-w", item.entry.workingDirectory);
+                }
+                args.push("-e");
+                for (let i = 0; i < item.entry.command.length; ++i) {
+                    args.push(item.entry.command[i]);
+                }
+                Quickshell.execDetached(args);
+            } else {
+                item.entry.execute();
+            }
         } else {
             clipboardCopy.command = ["sh", "-c", "cliphist decode \"$1\" | wl-copy", "picker-copy", item.id];
             clipboardCopy.running = true;

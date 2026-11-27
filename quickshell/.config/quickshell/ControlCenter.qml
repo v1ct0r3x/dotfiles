@@ -144,179 +144,189 @@ radius: 20
                     }
                 }
 
-                // Charge Limit 80% Toggle Card
-                Rectangle {
+                // ================= QUICK TOGGLES (CHARGE LIMIT & NIGHT LIGHT) =================
+                RowLayout {
                     Layout.fillWidth: true
-                    Layout.preferredHeight: 46
-                    radius: 12
-                    color: root.services.chargeLimitEnabled 
-                        ? Qt.rgba(180/255, 190/255, 254/255, 0.12)
-                        : (chargeLimitMouse.containsMouse ? Theme.surface1 : Theme.surface0)
-                    border.color: root.services.chargeLimitEnabled ? Theme.lavender : Theme.borderMuted
-                    border.width: 1
+                    spacing: 8
 
-                    Behavior on color { ColorAnimation { duration: Theme.animFast } }
+                    // Charge Limit 80% Toggle Card
+                    Rectangle {
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: 50
+                        radius: 14
+                        color: root.services.chargeLimitEnabled
+                            ? Qt.rgba(180/255, 190/255, 254/255, 0.12)
+                            : (chargeLimitMouse.containsMouse ? Theme.surface1 : Theme.surface0)
+                        border.color: root.services.chargeLimitEnabled ? Theme.lavender : Theme.borderMuted
+                        border.width: 1
 
-                    RowLayout {
-                        anchors.fill: parent
-                        anchors.leftMargin: 12
-                        anchors.rightMargin: 12
-                        spacing: 10
+                        Behavior on color { ColorAnimation { duration: Theme.animFast } }
 
-                        Rectangle {
-                            width: 30
-                            height: 30
-                            radius: 15
-                            color: root.services.chargeLimitEnabled ? Theme.lavender : Theme.surface1
-
-                            Text {
-                                anchors.centerIn: parent
-                                text: "󰚥"
-                                font.family: Theme.fontFamily
-                                font.pixelSize: 15
-                                color: root.services.chargeLimitEnabled ? Theme.mantle : Theme.subtext0
-                            }
-                        }
-
-                        Column {
-                            Layout.fillWidth: true
-                            Layout.alignment: Qt.AlignVCenter
-                            spacing: 1
-
-                            Text {
-                                text: "Charge Limit (80%)"
-                                font.family: Theme.fontFamily
-                                font.pixelSize: 12
-                                font.bold: true
-                                color: Theme.text
-                            }
-
-                            Text {
-                                text: root.services.chargeLimitEnabled 
-                                    ? "Active • Stops charging at 80%" 
-                                    : "Off • Charges to 100%"
-                                font.family: Theme.fontFamily
-                                font.pixelSize: 10
-                                color: root.services.chargeLimitEnabled ? Theme.lavender : Theme.subtext0
-                            }
-                        }
-
-                        // Switch Pill
-                        Rectangle {
-                            width: 40
-                            height: 22
-                            radius: 11
-                            color: root.services.chargeLimitEnabled ? Theme.lavender : Theme.surface2
-
-                            Behavior on color { ColorAnimation { duration: Theme.animFast } }
+                        RowLayout {
+                            anchors.fill: parent
+                            anchors.leftMargin: 10
+                            anchors.rightMargin: 10
+                            spacing: 8
 
                             Rectangle {
-                                width: 16
-                                height: 16
-                                radius: 8
-                                color: Theme.mantle
-                                anchors.verticalCenter: parent.verticalCenter
-                                x: root.services.chargeLimitEnabled ? parent.width - 19 : 3
+                                width: 32
+                                height: 32
+                                radius: 16
+                                color: root.services.chargeLimitEnabled ? Theme.lavender : Theme.surface1
 
-                                Behavior on x { NumberAnimation { duration: Theme.animFast } }
+                                Text {
+                                    anchors.centerIn: parent
+                                    text: "󰚥"
+                                    font.family: Theme.fontFamily
+                                    font.pixelSize: 15
+                                    color: root.services.chargeLimitEnabled ? Theme.mantle : Theme.subtext0
+                                }
                             }
+
+                            ColumnLayout {
+                                Layout.fillWidth: true
+                                spacing: 1
+
+                                Text {
+                                    text: "Charge Limit"
+                                    font.family: Theme.fontFamily
+                                    font.pixelSize: 12
+                                    font.bold: true
+                                    color: Theme.text
+                                    elide: Text.ElideRight
+                                    Layout.fillWidth: true
+                                }
+
+                                Text {
+                                    text: root.services.chargeLimitEnabled ? "Active • 80%" : "Off • 100%"
+                                    font.family: Theme.fontFamily
+                                    font.pixelSize: 10
+                                    color: root.services.chargeLimitEnabled ? Theme.lavender : Theme.subtext0
+                                    elide: Text.ElideRight
+                                    Layout.fillWidth: true
+                                }
+                            }
+
+                            // Switch Pill
+                            Rectangle {
+                                width: 36
+                                height: 20
+                                radius: 10
+                                color: root.services.chargeLimitEnabled ? Theme.lavender : Theme.surface2
+
+                                Behavior on color { ColorAnimation { duration: Theme.animFast } }
+
+                                Rectangle {
+                                    width: 14
+                                    height: 14
+                                    radius: 7
+                                    color: Theme.mantle
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    x: root.services.chargeLimitEnabled ? parent.width - 17 : 3
+
+                                    Behavior on x { NumberAnimation { duration: Theme.animFast } }
+                                }
+                            }
+                        }
+
+                        MouseArea {
+                            id: chargeLimitMouse
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: root.services.toggleChargeLimit()
                         }
                     }
 
-                    MouseArea {
-                        id: chargeLimitMouse
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        onClicked: root.services.toggleChargeLimit()
-                    }
-                }
+                    // Night Light (hyprsunset) Toggle Card
+                    Rectangle {
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: 50
+                        radius: 14
+                        color: root.services.nightLightEnabled
+                            ? Qt.rgba(180/255, 190/255, 254/255, 0.12)
+                            : (nightLightMouse.containsMouse ? Theme.surface1 : Theme.surface0)
+                        border.color: root.services.nightLightEnabled ? Theme.lavender : Theme.borderMuted
+                        border.width: 1
 
-                // Night Light (hyprsunset) Toggle Card
-                Rectangle {
-                    Layout.fillWidth: true
-                    Layout.preferredHeight: 46
-                    radius: 12
-                    color: root.services.nightLightEnabled
-                        ? Qt.rgba(180/255, 190/255, 254/255, 0.12)
-                        : (nightLightMouse.containsMouse ? Theme.surface1 : Theme.surface0)
-                    border.color: root.services.nightLightEnabled ? Theme.lavender : Theme.borderMuted
-                    border.width: 1
+                        Behavior on color { ColorAnimation { duration: Theme.animFast } }
 
-                    Behavior on color { ColorAnimation { duration: Theme.animFast } }
-
-                    RowLayout {
-                        anchors.fill: parent
-                        anchors.leftMargin: 12
-                        anchors.rightMargin: 12
-                        spacing: 10
-
-                        Rectangle {
-                            width: 30
-                            height: 30
-                            radius: 15
-                            color: root.services.nightLightEnabled ? Theme.lavender : Theme.surface1
-
-                            Text {
-                                anchors.centerIn: parent
-                                text: root.services.nightLightEnabled ? "󰖔" : "󰖙"
-                                font.family: Theme.fontFamily
-                                font.pixelSize: 15
-                                color: root.services.nightLightEnabled ? Theme.mantle : Theme.subtext0
-                            }
-                        }
-
-                        Column {
-                            Layout.fillWidth: true
-                            Layout.alignment: Qt.AlignVCenter
-                            spacing: 1
-
-                            Text {
-                                text: "Night Light"
-                                font.family: Theme.fontFamily
-                                font.pixelSize: 12
-                                font.bold: true
-                                color: Theme.text
-                            }
-
-                            Text {
-                                text: root.services.nightLightEnabled
-                                    ? ("Active • " + root.services.nightLightTemp + "K (hyprsunset)")
-                                    : "Off • Default color"
-                                font.family: Theme.fontFamily
-                                font.pixelSize: 10
-                                color: root.services.nightLightEnabled ? Theme.lavender : Theme.subtext0
-                            }
-                        }
-
-                        // Switch Pill
-                        Rectangle {
-                            width: 40
-                            height: 22
-                            radius: 11
-                            color: root.services.nightLightEnabled ? Theme.lavender : Theme.surface2
-
-                            Behavior on color { ColorAnimation { duration: Theme.animFast } }
+                        RowLayout {
+                            anchors.fill: parent
+                            anchors.leftMargin: 10
+                            anchors.rightMargin: 10
+                            spacing: 8
 
                             Rectangle {
-                                width: 16
-                                height: 16
-                                radius: 8
-                                color: Theme.mantle
-                                anchors.verticalCenter: parent.verticalCenter
-                                x: root.services.nightLightEnabled ? parent.width - 19 : 3
+                                width: 32
+                                height: 32
+                                radius: 16
+                                color: root.services.nightLightEnabled ? Theme.lavender : Theme.surface1
 
-                                Behavior on x { NumberAnimation { duration: Theme.animFast } }
+                                Text {
+                                    anchors.centerIn: parent
+                                    text: root.services.nightLightEnabled ? "󰖔" : "󰖙"
+                                    font.family: Theme.fontFamily
+                                    font.pixelSize: 15
+                                    color: root.services.nightLightEnabled ? Theme.mantle : Theme.subtext0
+                                }
+                            }
+
+                            ColumnLayout {
+                                Layout.fillWidth: true
+                                spacing: 1
+
+                                Text {
+                                    text: "Night Light"
+                                    font.family: Theme.fontFamily
+                                    font.pixelSize: 12
+                                    font.bold: true
+                                    color: Theme.text
+                                    elide: Text.ElideRight
+                                    Layout.fillWidth: true
+                                }
+
+                                Text {
+                                    text: root.services.nightLightEnabled
+                                        ? ("On • " + root.services.nightLightTemp + "K")
+                                        : "Off"
+                                    font.family: Theme.fontFamily
+                                    font.pixelSize: 10
+                                    color: root.services.nightLightEnabled ? Theme.lavender : Theme.subtext0
+                                    elide: Text.ElideRight
+                                    Layout.fillWidth: true
+                                }
+                            }
+
+                            // Switch Pill
+                            Rectangle {
+                                width: 36
+                                height: 20
+                                radius: 10
+                                color: root.services.nightLightEnabled ? Theme.lavender : Theme.surface2
+
+                                Behavior on color { ColorAnimation { duration: Theme.animFast } }
+
+                                Rectangle {
+                                    width: 14
+                                    height: 14
+                                    radius: 7
+                                    color: Theme.mantle
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    x: root.services.nightLightEnabled ? parent.width - 17 : 3
+
+                                    Behavior on x { NumberAnimation { duration: Theme.animFast } }
+                                }
                             }
                         }
-                    }
 
-                    MouseArea {
-                        id: nightLightMouse
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        onClicked: root.services.toggleNightLight()
+                        MouseArea {
+                            id: nightLightMouse
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: root.services.toggleNightLight()
+                        }
                     }
                 }
 
