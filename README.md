@@ -1,105 +1,104 @@
-| Function                         | Tool                             |
-| -------------------------------- | -------------------------------- |
-| OS                               | Arch Linux                       |
-| Window Manager                   | Hyprland                         |
-| Display Manager                  | None                             |
-| Bar                              | Ashell                           |
-| Terminal                         | Kitty + Starship                 |
-| Shell                            | zsh + Bash                       |
-| Launcher                         | Wofi or Rofi-wayland             |
-| Wallpaper                        | Awww                             |
-| Clipboard                        | wl-clipboard                     |
-| Screenshot                       | Grim + Slurp                     |
-| Colorscheme                      | Pywal (generates from wallpaper) |
-| Idle Manager                     | Hypridle                         |
-| Image viewer                     | imv + gwenview                   |
-| Screen record                    | OBS + wf-recorder                |
-| Editor                           | Neovim + Vim + VSCodium          |
-| Browser                          | Brave + Firefox                  |
-| Notification                     | Swaync + Libnotify               |
-| File Manager                     | Yazi (terminal) + Thunar (GUI)   |
-| Media Plyer                      | MPV                              |
-| Image Editor                     | GIMP + Inkscape                  |
-| Video Editor                     | Kdenlive                         |
-| CAD                              | FreeCAD                          |
-| Circuit Sim                      | KiCad + ngspice                  |
-| Microcontroller                  | MPLAB X + PlatformIO             |
-| Python package & Project manager | uv                               |
-| Calendar emulator                | calcurse                         |
+# Dotfiles
 
-### zsh
+Arch Linux + Hyprland dotfiles themed with **Catppuccin Mocha (Lavender accent)** and managed with GNU Stow.
 
-#### Dependencies:
+## Stack
+
+| Function                       | Tool                                                       |
+| ------------------------------ | ---------------------------------------------------------- |
+| OS                             | Arch Linux                                                 |
+| Window Manager                 | Hyprland                                                   |
+| Bar / Notifications / Launcher | Quickshell                                                 |
+| Terminal                       | Rio + Tmux                                                 |
+| Shell                          | Zsh + Starship                                             |
+| Colorscheme                    | Catppuccin Mocha (Lavender accent)                         |
+| Font                           | JetBrainsMono Nerd Font (`ttf-jetbrains-mono-nerd`)        |
+| Cursors & Icons                | `catppuccin-cursors-mocha`, Papirus (`cat-mocha-lavender`) |
+| Idle / Lock / Night Light      | Hypridle, Hyprlock, Hyprsunset                             |
+| Polkit Agent                   | `hyprpolkitagent`                                          |
+| Wallpaper                      | Awww                                                       |
+| Clipboard                      | `wl-clipboard` + `cliphist`                                |
+| Screenshot                     | Grim + Slurp                                               |
+| Editor                         | Neovim, VSCodium                                           |
+| Browser                        | Firefox                                                    |
+| File Manager                   | Yazi (TUI), Nautilus (GUI)                                 |
+| Media & Image                  | MPV, imv                                                   |
+| Network & Bluetooth            | Impala (`iwd`) + NetworkManager, Bluetui (`bluez`)         |
+| Audio                          | WirePlumber (`wpctl`), Pavucontrol                         |
+| Power Management               | TLP                                                        |
+| Resource Monitor               | btop                                                       |
+
+## Setup
+
+Clone the repository and stow the desired packages:
 
 ```sh
-yay -S zsh neovim eza bat fd fzf zoxide starship ripgrep
+git clone https://github.com/v1ct0r3x/dotfiles.git ~/dotfiles
+cd ~/dotfiles
+stow hyprland hyprlock hypridle quickshell rio tmux zsh starship nvim yazi btop fastfetch
 ```
 
-Add the following to /etc/zsh/zshenv with sudo privilages to point where zsh should look for its dotfiles:
+### Zsh
 
 ```sh
-if [[ -z "$XDG_CONFIG_HOME" ]]
-then
+sudo pacman -S zsh eza bat fd fzf zoxide starship ripgrep
+```
+
+Point Zsh to `$XDG_CONFIG_HOME/zsh` in `/etc/zsh/zshenv`:
+
+```sh
+if [[ -z "$XDG_CONFIG_HOME" ]]; then
     export XDG_CONFIG_HOME="$HOME/.config"
 fi
 
-if [[ -d "$XDG_CONFIG_HOME/zsh" ]]
-then
+if [[ -d "$XDG_CONFIG_HOME/zsh" ]]; then
     export ZDOTDIR="$XDG_CONFIG_HOME/zsh"
 fi
 ```
 
-Create the following directories for history and completion cache:
+Create history and completion cache directories:
 
 ```sh
-mkdir -p ~/.local/state/zsh   # history
-mkdir -p ~/.cache/zsh         # completion cache
+mkdir -p ~/.local/state/zsh ~/.cache/zsh
 ```
 
-#### Keybindings
-
-| Key       | Action                                              |
-| --------- | --------------------------------------------------- |
-| `Ctrl+R`  | Fuzzy history search (fzf)                          |
-| `Ctrl+T`  | Fuzzy file search including hidden files (fzf + fd) |
-| `Ctrl+F`  | Fuzzy file search excluding hidden files (fzf + fd) |
-| `Ctrl+→`  | Move forward one word                               |
-| `Ctrl+←`  | Move backward one word                              |
-| `↑` / `↓` | History search by prefix                            |
-| `Ctrl+\`  | Toggle autosuggestions                              |
-
----
-
-### Starship
-
-Installation:
-
-```sh
-sudo pacman -S starship
-```
-
-Setup your shell to use starship:
-
-```sh
-# Add the following to the end of ~/.zshrc:
-eval "$(starship init zsh)"
-```
-
-Dependencies:
-
-```sh
-sudo pacman -S ttf-firacode-nerd && fc-cache -fv
-```
-
-Configuration:
-
-```sh
-starship preset nerd-font-symbols -o ~/.config/starship.toml
-```
+Keybindings: `Ctrl+R` (history), `Ctrl+T` (files), `Ctrl+F` (non-hidden files), `Ctrl+←/→` (word jump), `↑/↓` (prefix history), `Ctrl+\` (autosuggestions).
 
 ### Neovim
 
 ```sh
-sudo pacman -S --noconfirm --needed gcc make git ripgrep fd tree-sitter-cli unzip neovim
-sudo pacman -S neovim git lazygit tree-sitter-cli curl fzf ripgrep fd
+sudo pacman -S --needed neovim git curl make cmake ninja clang gcc tree-sitter-cli unzip ripgrep fd uv lua luarocks rust python-pip npm
+uv tool install django-language-server
 ```
+
+### Icons, Cursors & Fonts
+
+```sh
+sudo pacman -S ttf-jetbrains-mono-nerd && fc-cache -fv
+yay -S papirus-icon-theme papirus-folders-catppuccin-git
+papirus-folders -C cat-mocha-lavender --theme Papirus-Dark
+```
+
+### TLP Power Management
+
+```sh
+sudo pacman -S tlp
+sudo systemctl enable --now tlp.service
+sudo systemctl mask systemd-rfkill.service systemd-rfkill.socket
+```
+
+To allow `SUPER + SHIFT + P` / `SUPER + SHIFT + B` profile switching without a password prompt, add via `sudo EDITOR=nvim visudo`:
+
+```text
+<username> ALL=(ALL:ALL) NOPASSWD: /usr/bin/tlp
+```
+
+### Quickshell
+
+Dependencies: Quickshell 0.3.2+, `hyprlock`, `hyprsunset`, `hyprpolkitagent`, `cliphist`, `wl-clipboard`, `nmcli`, `iwd` (`iwctl`), `bluetoothctl`, `wpctl`, `brightnessctl`, `playerctl`, `pavucontrol`.
+
+Features:
+
+- Top-center dynamic island pill (clock, system tray, battery) and expandable control center.
+- Calendar, Wi-Fi (NetworkManager + saved `iwd`/`impala` networks), Bluetooth, battery charge-limit (80%), night light (`hyprsunset` with 2500K–6500K temperature slider), volume, brightness, and session controls.
+- App launcher (`SUPER + Space`), clipboard picker (`SUPER + SHIFT + V`), control center (`SUPER + A`), pill toggle (`SUPER + SHIFT + A`), and night light (`SUPER + N`).

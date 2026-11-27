@@ -49,6 +49,20 @@ end
 
 vim.keymap.set("n", "<leader>rp", run_python, { desc = "Run current Python file" })
 
+-- Run Javascript files using node with <leader>rj
+local function run_js()
+	local file = vim.fn.expand("%:p")
+	local Terminal = require("toggleterm.terminal").Terminal
+	local js_run = Terminal:new({
+		cmd = "node " .. file,
+		direction = "horizontal",
+		close_on_exit = false,
+	})
+	js_run:toggle()
+end
+
+vim.keymap.set("n", "<leader>rj", run_js, { desc = "Run current Javascript file" })
+
 -- Run C files with <leader>rc
 local function run_c()
 	local file = vim.fn.expand("%:p")

@@ -4,7 +4,7 @@ copy-on-select = true
 
 [window]
 decorations = "transparent"
-opacity = 0.9
+opacity = 0.8
 blur = true
 
 [navigation]

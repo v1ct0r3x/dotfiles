@@ -1,11 +1,7 @@
 {
     "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
     "logo": {
-        "source": "$HOME/.config/fastfetch/png/ghost.png",
-        // "type": "kitty-direct",
-        "type": "sixel",
-        "height": 18,
-        "width": 28,
+        "type": "auto",
         "padding": {
             "top": 2,
             "left": 3
@@ -24,6 +20,11 @@
             "keyColor": "green"
         },
         {
+            "type": "host",
+            "key": "│ ├󰌢 Host",
+            "keyColor": "green"
+        },
+        {
             "type": "cpu",
             "key": "│ ├󰍛 CPU",
             "showPeCoreCount": true,
@@ -37,7 +38,23 @@
         },
         {
             "type": "memory",
-            "key": "└ └󰍛 Memory",
+            "key": "│ ├󰍛 Memory",
+            "keyColor": "green"
+        },
+        {
+            "type": "disk",
+            "key": "│ ├󰋊 Disk (/)",
+            "folders": "/",
+            "keyColor": "green"
+        },
+        {
+            "type": "display",
+            "key": "│ ├󰍹 Display",
+            "keyColor": "green"
+        },
+        {
+            "type": "battery",
+            "key": "└ └󰁹 Battery",
             "keyColor": "green"
         },
         {
@@ -73,19 +90,29 @@
         },
         {
             "type": "command",
-            "key": "│ ├ OS Age",
+            "key": "│ ├󰃭 OS Age",
             "keyColor": "yellow",
             "text": "birth_install=$(stat -c %W /); current=$(date +%s); time_progression=$((current - birth_install)); days_difference=$((time_progression / 86400)); echo $days_difference days"
         },
         {
             "type": "uptime",
-            "key": "└ └ Uptime",
+            "key": "└ └󰅐 Uptime",
             "keyColor": "yellow"
+        },
+        {
+            "type": "custom",
+            "format": "└──────────────────────────────────────────────────────┘",
+            "outputColor": "red"
         },
         "break",
         {
-            "type": "de",
-            "key": " DE",
+            "type": "custom",
+            "format": "┌────────────────────── Session ───────────────────────┐",
+            "outputColor": "red"
+        },
+        {
+            "type": "wm",
+            "key": " WM",
             "keyColor": "blue"
         },
         {
@@ -94,24 +121,34 @@
             "keyColor": "blue"
         },
         {
-            "type": "wm",
-            "key": "│ ├ WM",
+            "type": "terminal",
+            "key": "│ ├ Terminal",
+            "keyColor": "blue"
+        },
+        {
+            "type": "terminalfont",
+            "key": "│ ├ Term Font",
+            "keyColor": "blue"
+        },
+        {
+            "type": "icons",
+            "key": "│ ├󰀻 Icons",
+            "keyColor": "blue"
+        },
+        {
+            "type": "cursor",
+            "key": "│ ├󰇀 Cursor",
             "keyColor": "blue"
         },
         {
             "type": "gpu",
-            "key": "│ ├󰍛 GPU Driver",
+            "key": "└ └󰍛 GPU Driver",
             "format": "{3}",
             "keyColor": "blue"
         },
         {
-            "type": "wmtheme",
-            "key": "└ └󰉼 Theme",
-            "keyColor": "blue"
-        },
-        {
             "type": "custom",
-            "format": "└────────────────────────────────────────────────────┘",
+            "format": "└──────────────────────────────────────────────────────┘",
             "outputColor": "red"
         },
         {

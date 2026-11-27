@@ -63,7 +63,7 @@ truncate_title_after_length = 50
 enabled = true
 
 [appearance]
-style = "Islands"
+# style = "Islands"
 font_name = "JetBrainsMono Nerd Font Propo"
 scale_factor = 0.7           # (default) range: 0.0 < x <= 2.0
 opacity = 0.8                # (default) range: 0.0 to 1.0
@@ -74,6 +74,9 @@ danger_color = "#f38ba8"
 text_color = "#cdd6f4"
 
 workspace_colors = [ "#fab387", "#b4befe", "#cba6f7" ]
+
+[appearance.bar]
+surface = "transparent"
 
 [appearance.primary_color]
 base = "#fab387"
