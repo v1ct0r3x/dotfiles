@@ -6,9 +6,9 @@ return {
 		local lint = require("lint")
 
 		lint.linters_by_ft = {
-			python = { "ruff" },
-
+			-- ruff LSP handles Python diagnostics; avoid duplicate diagnostics from nvim-lint
 			html = { "htmlhint" },
+			htmldjango = { "djlint" },
 			css = { "stylelint" },
 			javascript = { "eslint_d" },
 			typescript = { "eslint_d" },

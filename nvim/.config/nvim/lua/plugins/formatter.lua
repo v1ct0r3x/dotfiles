@@ -4,12 +4,13 @@ return {
 		dependencies = { "WhoIsSethDaniel/mason-tool-installer.nvim" },
 		opts = {
 			formatters_by_ft = {
-				python = { "ruff_format" },
+				python = { "ruff_fix", "ruff_organize_imports", "ruff_format" },
 				javascript = { "prettier", "eslint_d" },
 				typescript = { "prettier", "eslint_d" },
 				javascriptreact = { "prettier", "eslint_d" },
 				typescriptreact = { "prettier", "eslint_d" },
 				html = { "prettier" },
+				htmldjango = { "djlint" },
 				css = { "prettier" },
 				json = { "prettier" },
 				c = { "clang_format" },

@@ -22,8 +22,8 @@ return {
 
 				"qmlls",
 
-				-- Formatters
-				-- "ruff",
+				-- Formatters / Linters
+				"djlint",
 				"prettier",
 				"clang-format",
 				"stylua",

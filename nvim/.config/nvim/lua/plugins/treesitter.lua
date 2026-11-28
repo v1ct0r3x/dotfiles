@@ -11,6 +11,7 @@ return {
 				"c",
 				"diff",
 				"html",
+				"htmldjango",
 				"javascript",
 				"jsdoc",
 				"json",

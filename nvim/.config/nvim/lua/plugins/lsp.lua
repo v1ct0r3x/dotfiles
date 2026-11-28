@@ -37,6 +37,37 @@ return {
 					},
 				},
 			}
+
+			-- Keep HTML, Emmet, and Tailwind LSPs active in Django templates
+			vim.lsp.config.html = {
+				filetypes = { "html", "htmldjango", "templ" },
+			}
+			vim.lsp.config.emmet_ls = {
+				filetypes = {
+					"css",
+					"eruby",
+					"html",
+					"htmldjango",
+					"javascriptreact",
+					"less",
+					"sass",
+					"scss",
+					"pug",
+					"typescriptreact",
+				},
+			}
+			vim.lsp.config.tailwindcss = {
+				filetypes = {
+					"html",
+					"htmldjango",
+					"css",
+					"scss",
+					"javascript",
+					"javascriptreact",
+					"typescript",
+					"typescriptreact",
+				},
+			}
 		end,
 	},
 }
