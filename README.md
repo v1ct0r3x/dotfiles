@@ -71,6 +71,27 @@ sudo pacman -S --needed neovim git curl make cmake ninja clang gcc tree-sitter-c
 uv tool install django-language-server
 ```
 
+#### Copilot
+
+Authenticate once after launching Neovim (open any file first so the LSP client starts):
+
+```
+:Copilot auth signin
+```
+
+A floating popup will appear with a one-time code. Copy the code, visit the URL shown, sign in with your GitHub account, and paste the code. The popup closes automatically when done. Suggestions then appear in the **blink.cmp** completion menu (ranked at the top) whenever you are in Insert mode.
+
+To check that Copilot is running: `:Copilot status`
+
+Keybindings (normal mode):
+
+| Key | Action |
+| --- | ------ |
+| `<leader>cs` | Show Copilot status |
+| `<leader>ce` | Enable Copilot |
+| `<leader>cd` | Disable Copilot |
+| `<leader>cp` | Open Copilot suggestion panel |
+
 ### Icons, Cursors & Fonts
 
 ```sh

@@ -82,3 +82,9 @@ vim.keymap.set("n", "-", "<cmd>Oil .<CR>", { desc = "Open Oil file manager" })
 vim.keymap.set("n", "<leader>fm", function()
 	require("oil").open_float()
 end, { desc = "Open Oil file manager" })
+
+-- Copilot
+vim.keymap.set("n", "<leader>cp", "<cmd>Copilot panel<CR>", { desc = "Copilot panel" })
+vim.keymap.set("n", "<leader>ce", "<cmd>Copilot enable<CR>", { desc = "Copilot enable" })
+vim.keymap.set("n", "<leader>cd", "<cmd>Copilot disable<CR>", { desc = "Copilot disable" })
+vim.keymap.set("n", "<leader>cs", "<cmd>Copilot status<CR>", { desc = "Copilot status" })
