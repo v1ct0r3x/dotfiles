@@ -1,7 +1,10 @@
 return {
-    {
-        "catgoose/nvim-colorizer.lua",
-        event = "BufReadPre",
-        opts = {},
-    }
+	{
+		"brenoprata10/nvim-highlight-colors",
+		event = "BufReadPre",
+		opts = {
+			render = "background",
+			enable_tailwind = true,
+		},
+	},
 }

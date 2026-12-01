@@ -12,11 +12,14 @@ return {
 			css = { "stylelint" },
 			javascript = { "eslint_d" },
 			typescript = { "eslint_d" },
+			javascriptreact = { "eslint_d" },
+			typescriptreact = { "eslint_d" },
+			scss = { "stylelint" },
 
 			lua = { "luacheck" },
 
-			c = { "cpplint", "clangtidy" },
-			cpp = { "cpplint", "clangtidy" },
+			c = { "cpplint" },
+			cpp = { "cpplint" },
 		}
 
 		lint.linters.cpplint.args = vim.list_extend({ "--filter=-legal/copyright" }, lint.linters.cpplint.args or {})

@@ -77,6 +77,20 @@ local function run_c()
 end
 vim.keymap.set("n", "<leader>rc", run_c, { desc = "Run current C file" })
 
+-- Run C++ files with <leader>rx
+local function run_cpp()
+	local file = vim.fn.expand("%:p")
+	local out = vim.fn.expand("%:p:r")
+	local Terminal = require("toggleterm.terminal").Terminal
+	local cpp_run = Terminal:new({
+		cmd = string.format("g++ -Wall -Wextra -std=c++20 %s -o %s && %s", file, out, out),
+		direction = "horizontal",
+		close_on_exit = false,
+	})
+	cpp_run:toggle()
+end
+vim.keymap.set("n", "<leader>rx", run_cpp, { desc = "Run current C++ file" })
+
 -- Open oil
 vim.keymap.set("n", "-", "<cmd>Oil .<CR>", { desc = "Open Oil file manager" })
 vim.keymap.set("n", "<leader>fm", function()

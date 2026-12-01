@@ -13,10 +13,15 @@ return {
 				"css-lsp",
 				"tailwindcss-language-server",
 				"emmet-ls",
-				"eslint-lsp",
 				"json-lsp",
 
 				"clangd",
+				"neocmakelsp",
+
+				"yaml-language-server",
+				"lemminx",
+				"dockerls",
+				"docker-compose-language-service",
 
 				"lua-language-server",
 
