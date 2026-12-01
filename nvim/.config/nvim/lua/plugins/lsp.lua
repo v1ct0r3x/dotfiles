@@ -48,6 +48,21 @@ return {
 				},
 			}
 
+			vim.lsp.config.lemminx = {
+				settings = {
+					xml = {
+						format = {
+							enabled = true,
+							splitAttributes = false,
+							joinCommentLines = false,
+						},
+						validation = {
+							enabled = true,
+						},
+					},
+				},
+			}
+
 			vim.lsp.config.lua_ls = {
 				settings = {
 					Lua = {

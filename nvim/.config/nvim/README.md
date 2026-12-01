@@ -118,40 +118,41 @@ A modular Neovim configuration tailored for **Mechatronics Engineering** (C, C++
 ## Installed Plugins & Their Purpose
 
 ### Core UI & Editing
-* **`catppuccin/nvim`** ([colorscheme.lua](file:///home/v1ct0r3x/dotfiles/nvim/.config/nvim/lua/plugins/colorscheme.lua)) — Catppuccin Mocha colorscheme.
-* **`nvim-lualine/lualine.nvim`** ([lualine.lua](file:///home/v1ct0r3x/dotfiles/nvim/.config/nvim/lua/plugins/lualine.lua)) — Statusline.
-* **`akinsho/bufferline.nvim`** ([bufferline.lua](file:///home/v1ct0r3x/dotfiles/nvim/.config/nvim/lua/plugins/bufferline.lua)) — Top buffer tab bar.
-* **`lukas-reineke/indent-blankline.nvim`** ([indentbankline.lua](file:///home/v1ct0r3x/dotfiles/nvim/.config/nvim/lua/plugins/indentbankline.lua)) — Indentation guides.
-* **`rachartier/tiny-inline-diagnostic.nvim`** ([tinylinediagnostic.lua](file:///home/v1ct0r3x/dotfiles/nvim/.config/nvim/lua/plugins/tinylinediagnostic.lua)) — Clean inline diagnostic messages.
-* **`folke/snacks.nvim`** ([snacks.lua](file:///home/v1ct0r3x/dotfiles/nvim/.config/nvim/lua/plugins/snacks.lua)) — Inline image rendering (used by `ipynb.nvim`).
-* **`windwp/nvim-autopairs`** ([nvimautopairs.lua](file:///home/v1ct0r3x/dotfiles/nvim/.config/nvim/lua/plugins/nvimautopairs.lua)) — Auto-close brackets and quotes.
-* **`windwp/nvim-ts-autotag`** ([nvimtsautotag.lua](file:///home/v1ct0r3x/dotfiles/nvim/.config/nvim/lua/plugins/nvimtsautotag.lua)) — Auto-close & rename HTML/JSX/TSX/Django tags.
-* **`nvim-mini/mini.surround`** ([minisurround.lua](file:///home/v1ct0r3x/dotfiles/nvim/.config/nvim/lua/plugins/minisurround.lua)) — Add, delete, and replace surroundings.
-* **`folke/ts-comments.nvim`** ([tscomments.lua](file:///home/v1ct0r3x/dotfiles/nvim/.config/nvim/lua/plugins/tscomments.lua)) — Context-aware commenting for TSX/JSX/HTML/Django.
-* **`lewis6991/gitsigns.nvim`** ([gitsigns.lua](file:///home/v1ct0r3x/dotfiles/nvim/.config/nvim/lua/plugins/gitsigns.lua)) — Git gutter signs and hunk indicators.
+* **`catppuccin/nvim`** ([colorscheme.lua](lua/plugins/colorscheme.lua)) — Catppuccin Mocha colorscheme.
+* **`nvim-lualine/lualine.nvim`** ([lualine.lua](lua/plugins/lualine.lua)) — Statusline.
+* **`akinsho/bufferline.nvim`** ([bufferline.lua](lua/plugins/bufferline.lua)) — Top buffer tab bar.
+* **`lukas-reineke/indent-blankline.nvim`** ([indentbankline.lua](lua/plugins/indentbankline.lua)) — Indentation guides.
+* **`rachartier/tiny-inline-diagnostic.nvim`** ([tinylinediagnostic.lua](lua/plugins/tinylinediagnostic.lua)) — Clean inline diagnostic messages.
+* **`folke/snacks.nvim`** ([snacks.lua](lua/plugins/snacks.lua)) — Inline image rendering (used by `ipynb.nvim`).
+* **`windwp/nvim-autopairs`** ([nvimautopairs.lua](lua/plugins/nvimautopairs.lua)) — Auto-close brackets and quotes.
+* **`windwp/nvim-ts-autotag`** ([nvimtsautotag.lua](lua/plugins/nvimtsautotag.lua)) — Auto-close & rename HTML/JSX/TSX/Django tags.
+* **`nvim-mini/mini.surround`** ([minisurround.lua](lua/plugins/minisurround.lua)) — Add, delete, and replace surroundings.
+* **`folke/ts-comments.nvim`** ([tscomments.lua](lua/plugins/tscomments.lua)) — Context-aware commenting for TSX/JSX/HTML/Django.
+* **`lewis6991/gitsigns.nvim`** ([gitsigns.lua](lua/plugins/gitsigns.lua)) — Git gutter signs and hunk indicators.
 
 ### Navigation & Terminal
-* **`stevearc/oil.nvim`** ([filemanager.lua](file:///home/v1ct0r3x/dotfiles/nvim/.config/nvim/lua/plugins/filemanager.lua)) — Edit filesystem like a Neovim buffer.
-* **`nvim-telescope/telescope.nvim`** ([telescope.lua](file:///home/v1ct0r3x/dotfiles/nvim/.config/nvim/lua/plugins/telescope.lua)) — Fuzzy finder for files, grep, buffers, and help.
-* **`ThePrimeagen/harpoon`** ([harpoon.lua](file:///home/v1ct0r3x/dotfiles/nvim/.config/nvim/lua/plugins/harpoon.lua)) — Pin and jump instantly between frequently used files.
-* **`akinsho/toggleterm.nvim`** ([terminal.lua](file:///home/v1ct0r3x/dotfiles/nvim/.config/nvim/lua/plugins/terminal.lua)) — Integrated toggleable terminal & code runners.
+* **`stevearc/oil.nvim`** ([filemanager.lua](lua/plugins/filemanager.lua)) — Edit filesystem like a Neovim buffer.
+* **`nvim-telescope/telescope.nvim`** ([telescope.lua](lua/plugins/telescope.lua)) — Fuzzy finder for files, grep, buffers, and help.
+* **`ThePrimeagen/harpoon`** ([harpoon.lua](lua/plugins/harpoon.lua)) — Pin and jump instantly between frequently used files.
+* **`akinsho/toggleterm.nvim`** ([terminal.lua](lua/plugins/terminal.lua)) — Integrated toggleable terminal & code runners.
 
 ### LSP, Completion, Formatting & Linting
-* **`mason-org/mason.nvim` & `mason-lspconfig.nvim`** ([mason.lua](file:///home/v1ct0r3x/dotfiles/nvim/.config/nvim/lua/plugins/mason.lua), [lsp.lua](file:///home/v1ct0r3x/dotfiles/nvim/.config/nvim/lua/plugins/lsp.lua)) — Manage and auto-enable LSP servers.
-* **`WhoIsSethDaniel/mason-tool-installer.nvim`** ([toolinstaller.lua](file:///home/v1ct0r3x/dotfiles/nvim/.config/nvim/lua/plugins/toolinstaller.lua)) — Auto-installs LSPs, formatters, and linters (`pyright`, `ruff`, `typescript-language-server`, `tailwindcss-language-server`, `clangd`, `neocmakelsp`, `djlint`, `prettier`, `eslint_d`, `stylua`, `yaml-language-server`, `lemminx`, `dockerls`, etc.).
-* **`nvim-treesitter/nvim-treesitter`** ([treesitter.lua](file:///home/v1ct0r3x/dotfiles/nvim/.config/nvim/lua/plugins/treesitter.lua)) — Syntax highlighting and indentation across all languages.
-* **`saghen/blink.cmp` + `LuaSnip` + `friendly-snippets`** ([completions.lua](file:///home/v1ct0r3x/dotfiles/nvim/.config/nvim/lua/plugins/completions.lua)) — Fast completion engine with Django/DRF/HTML snippets.
-* **`zbirenbaum/copilot.lua` + `blink-cmp-copilot`** ([copilot.lua](file:///home/v1ct0r3x/dotfiles/nvim/.config/nvim/lua/plugins/copilot.lua)) — GitHub Copilot suggestions integrated into `blink.cmp`.
-* **`stevearc/conform.nvim`** ([formatter.lua](file:///home/v1ct0r3x/dotfiles/nvim/.config/nvim/lua/plugins/formatter.lua)) — Format-on-save (`ruff`, `prettier`, `eslint_d`, `djlint`, `clang_format`, `rustfmt`, `stylua`).
-* **`mfussenegger/nvim-lint`** ([linter.lua](file:///home/v1ct0r3x/dotfiles/nvim/.config/nvim/lua/plugins/linter.lua)) — Asynchronous linting (`eslint_d` for JS/TS/JSX/TSX, `djlint`, `htmlhint`, `stylelint`, `cpplint`, `luacheck`).
+* **`mason-org/mason.nvim` & `mason-lspconfig.nvim`** ([mason.lua](lua/plugins/mason.lua), [lsp.lua](lua/plugins/lsp.lua)) — Manage and auto-enable LSP servers.
+* **`WhoIsSethDaniel/mason-tool-installer.nvim`** ([toolinstaller.lua](lua/plugins/toolinstaller.lua)) — Auto-installs LSPs, formatters, and linters (`pyright`, `ruff`, `typescript-language-server`, `tailwindcss-language-server`, `clangd`, `neocmakelsp`, `djlint`, `prettier`, `eslint_d`, `stylua`, `yaml-language-server`, `lemminx`, `dockerls`, etc.).
+* **ROS / RViz / Gazebo Filetypes** ([ros.lua](lua/config/ros.lua)) — Maps `.urdf`, `.xacro`, `.sdf`, `.srdf`, `.world`, `.launch` to `xml` (`lemminx` LSP + formatting + Treesitter) and `.rviz` to `yaml` (`yamlls`).
+* **`nvim-treesitter/nvim-treesitter`** ([treesitter.lua](lua/plugins/treesitter.lua)) — Syntax highlighting and indentation across all languages.
+* **`saghen/blink.cmp` + `LuaSnip` + `friendly-snippets`** ([completions.lua](lua/plugins/completions.lua)) — Fast completion engine with Django/DRF/HTML snippets.
+* **`zbirenbaum/copilot.lua` + `blink-cmp-copilot`** ([copilot.lua](lua/plugins/copilot.lua)) — GitHub Copilot suggestions integrated into `blink.cmp`.
+* **`stevearc/conform.nvim`** ([formatter.lua](lua/plugins/formatter.lua)) — Format-on-save (`ruff`, `prettier`, `eslint_d`, `djlint`, `clang_format`, `rustfmt`, `stylua`).
+* **`mfussenegger/nvim-lint`** ([linter.lua](lua/plugins/linter.lua)) — Asynchronous linting (`eslint_d` for JS/TS/JSX/TSX, `djlint`, `htmlhint`, `stylelint`, `cpplint`, `luacheck`).
 
 ### Language, Mechatronics, AI/ML & Full-Stack Plugins
-* **`mrcjkb/rustaceanvim` & `saecki/crates.nvim`** ([rust.lua](file:///home/v1ct0r3x/dotfiles/nvim/.config/nvim/lua/plugins/rust.lua)) — Full Rust IDE experience (`rust-analyzer`, `clippy`, `Cargo.toml` crate management).
-* **`p00f/clangd_extensions.nvim` & `Civitasv/cmake-tools.nvim`** ([cpp.lua](file:///home/v1ct0r3x/dotfiles/nvim/.config/nvim/lua/plugins/cpp.lua)) — C/C++ header/source switching, AST/inlay helpers, and CMake build/run integration.
-* **`linux-cultist/venv-selector.nvim`** ([python.lua](file:///home/v1ct0r3x/dotfiles/nvim/.config/nvim/lua/plugins/python.lua)) — Switch Python `.venv`, `uv`, and `conda` environments for LSP.
-* **`ajbucci/ipynb.nvim`** ([ipynb.lua](file:///home/v1ct0r3x/dotfiles/nvim/.config/nvim/lua/plugins/ipynb.lua)) — Edit and view Jupyter `.ipynb` notebooks inside Neovim.
-* **`dmmulroy/ts-error-translator.nvim` & `luckasRanarison/tailwind-tools.nvim`** ([web.lua](file:///home/v1ct0r3x/dotfiles/nvim/.config/nvim/lua/plugins/web.lua)) — Human-readable TypeScript/React/TanStack errors and Tailwind class sorting/concealing.
-* **`brenoprata10/nvim-highlight-colors`** ([nvimcolorizer.lua](file:///home/v1ct0r3x/dotfiles/nvim/.config/nvim/lua/plugins/nvimcolorizer.lua)) — Live color swatches in buffers and `blink.cmp` for CSS, Hex, and Tailwind.
-* **`mistweaverco/kulala.nvim`**, **`vim-dadbod-ui`**, **`folke/trouble.nvim`** ([fullstack.lua](file:///home/v1ct0r3x/dotfiles/nvim/.config/nvim/lua/plugins/fullstack.lua)) — `.http` API client, SQL/DB browser, and workspace diagnostics panel.
-* **`selimacerbas/kitehost.nvim`** ([kitehost.lua](file:///home/v1ct0r3x/dotfiles/nvim/.config/nvim/lua/plugins/kitehost.lua)) — Built-in live-reload static dev server.
-* **`MeanderingProgrammer/render-markdown.nvim` & `iamcco/markdown-preview.nvim`** ([rendermarkdown.lua](file:///home/v1ct0r3x/dotfiles/nvim/.config/nvim/lua/plugins/rendermarkdown.lua), [markdownpreview.lua](file:///home/v1ct0r3x/dotfiles/nvim/.config/nvim/lua/plugins/markdownpreview.lua)) — In-buffer and browser Markdown rendering.
+* **`mrcjkb/rustaceanvim` & `saecki/crates.nvim`** ([rust.lua](lua/plugins/rust.lua)) — Full Rust IDE experience (`rust-analyzer`, `clippy`, `Cargo.toml` crate management).
+* **`p00f/clangd_extensions.nvim` & `Civitasv/cmake-tools.nvim`** ([cpp.lua](lua/plugins/cpp.lua)) — C/C++ header/source switching, AST/inlay helpers, and CMake build/run integration.
+* **`linux-cultist/venv-selector.nvim`** ([python.lua](lua/plugins/python.lua)) — Switch Python `.venv`, `uv`, and `conda` environments for LSP.
+* **`ajbucci/ipynb.nvim`** ([ipynb.lua](lua/plugins/ipynb.lua)) — Edit and view Jupyter `.ipynb` notebooks inside Neovim.
+* **`dmmulroy/ts-error-translator.nvim` & `luckasRanarison/tailwind-tools.nvim`** ([web.lua](lua/plugins/web.lua)) — Human-readable TypeScript/React/TanStack errors and Tailwind class sorting/concealing.
+* **`brenoprata10/nvim-highlight-colors`** ([nvimcolorizer.lua](lua/plugins/nvimcolorizer.lua)) — Live color swatches in buffers and `blink.cmp` for CSS, Hex, and Tailwind.
+* **`mistweaverco/kulala.nvim`**, **`vim-dadbod-ui`**, **`folke/trouble.nvim`** ([fullstack.lua](lua/plugins/fullstack.lua)) — `.http` API client, SQL/DB browser, and workspace diagnostics panel.
+* **`selimacerbas/kitehost.nvim`** ([kitehost.lua](lua/plugins/kitehost.lua)) — Built-in live-reload static dev server.
+* **`MeanderingProgrammer/render-markdown.nvim` & `iamcco/markdown-preview.nvim`** ([rendermarkdown.lua](lua/plugins/rendermarkdown.lua), [markdownpreview.lua](lua/plugins/markdownpreview.lua)) — In-buffer and browser Markdown rendering.
