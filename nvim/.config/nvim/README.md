@@ -106,6 +106,10 @@ A modular Neovim configuration tailored for **Mechatronics Engineering** (C, C++
 | `<leader>rx` | Compile & run current C++ file (`g++ -Wall -Wextra -std=c++20`) |
 | `<leader>ch` | Switch C/C++ source & header (`clangd_extensions`) |
 | `<leader>cb` / `<leader>cr` / `<leader>cg` | CMake Build / Run / Generate (`cmake-tools`) |
+| `<leader>\` | Open PlatformIO menu |
+| `<leader>pi` / `<leader>pl` | PlatformIO: Init project / Update `clangd` LSP |
+| `<leader>pr` / `<leader>pb` / `<leader>pu` / `<leader>pc` | PlatformIO: Run / Build / Upload / Clean |
+| `<leader>pm` / `<leader>ps` / `<leader>pd` / `<leader>pt` | PlatformIO: Serial Monitor / List ports / Debug / Terminal list |
 | `<leader>tw` / `<leader>ts` | Toggle Tailwind class conceal / Sort Tailwind classes |
 | `<leader>xx` / `<leader>xX` / `<leader>xs` | Trouble: Workspace diagnostics / Buffer diagnostics / Symbols |
 | `<leader>Rs` / `<leader>Ra` / `<leader>Rb` | Kulala: Run HTTP request / Run all / Scratchpad |
@@ -149,6 +153,7 @@ A modular Neovim configuration tailored for **Mechatronics Engineering** (C, C++
 ### Language, Mechatronics, AI/ML & Full-Stack Plugins
 * **`mrcjkb/rustaceanvim` & `saecki/crates.nvim`** ([rust.lua](lua/plugins/rust.lua)) — Full Rust IDE experience (`rust-analyzer`, `clippy`, `Cargo.toml` crate management).
 * **`p00f/clangd_extensions.nvim` & `Civitasv/cmake-tools.nvim`** ([cpp.lua](lua/plugins/cpp.lua)) — C/C++ header/source switching, AST/inlay helpers, and CMake build/run integration.
+* **`anurag3301/nvim-platformio.lua`** ([platformio.lua](lua/plugins/platformio.lua)) — PlatformIO embedded workflow (`clangd` `compiledb`, board init, build/upload, serial monitor, library manager, debugging).
 * **`linux-cultist/venv-selector.nvim`** ([python.lua](lua/plugins/python.lua)) — Switch Python `.venv`, `uv`, and `conda` environments for LSP.
 * **`ajbucci/ipynb.nvim`** ([ipynb.lua](lua/plugins/ipynb.lua)) — Edit and view Jupyter `.ipynb` notebooks inside Neovim.
 * **`dmmulroy/ts-error-translator.nvim` & `luckasRanarison/tailwind-tools.nvim`** ([web.lua](lua/plugins/web.lua)) — Human-readable TypeScript/React/TanStack errors and Tailwind class sorting/concealing.
