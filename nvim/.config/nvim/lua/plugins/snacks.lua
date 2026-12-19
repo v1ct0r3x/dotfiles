@@ -18,6 +18,9 @@ return {
 		scroll = { enabled = false },
 		statuscolumn = { enabled = false },
 		words = { enabled = false },
-		image = { enabled = true },
+		image = {
+			enabled = true,
+			doc = { enabled = false },
+		},
 	},
 }

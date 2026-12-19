@@ -115,6 +115,7 @@ A modular Neovim configuration tailored for **Mechatronics Engineering** (C, C++
 | `<leader>Rs` / `<leader>Ra` / `<leader>Rb` | Kulala: Run HTTP request / Run all / Scratchpad |
 | `<leader>db` | Toggle Database UI (`vim-dadbod-ui`) |
 | `<leader>mp` | Toggle Markdown Preview in browser |
+| `<leader>mi` | Toggle Markdown image preview (off by default) |
 | `<leader>ls` / `<leader>lo` / `<leader>lr` / `<leader>lS` | KiteHost: Start / Open / Reload / Stop live dev server |
 
 ---

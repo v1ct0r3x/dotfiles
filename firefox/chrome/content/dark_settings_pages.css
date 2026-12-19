@@ -17,9 +17,16 @@ See the above repository for updates as well as full license text. */
     --in-content-text-color: #cdd6f4 !important;
     --in-content-page-background: #1e1e2e !important;
     --in-content-box-background: rgba(205, 214, 244, 0.1) !important;
-    --in-content-deemphasized-text: var(--in-content-text-color) !important;
-    scrollbar-color: var(--in-content-text-color)
-      var(--in-content-page-background) !important;
+    --in-content-deemphasized-text: #a6adc8 !important;
+    --in-content-accent-color: #b4befe !important;
+    --in-content-accent-color-active: #cba6f7 !important;
+    --in-content-primary-button-background: #b4befe !important;
+    --in-content-primary-button-background-hover: #cdd6f4 !important;
+    --in-content-primary-button-background-active: #a6adc8 !important;
+    --in-content-primary-button-text-color: #1e1e2e !important;
+    --in-content-link-color: #b4befe !important;
+    --in-content-link-color-hover: #cdd6f4 !important;
+    scrollbar-color: #45475a var(--in-content-page-background) !important;
     color: var(--in-content-text-color) !important;
   }
 
@@ -42,9 +49,9 @@ See the above repository for updates as well as full license text. */
     -moz-context-properties: fill;
     fill: CurrentColor !important;
   }
-  /* make panel background blurry if the background is translucent. Requires pref layout.css.backdrop-filter.enabled  */
   html|panel-list {
-    backdrop-filter: blur(28px);
+    background-color: #1e1e2e !important;
+    border-color: #313244 !important;
   }
 }
 /* Get addons page */

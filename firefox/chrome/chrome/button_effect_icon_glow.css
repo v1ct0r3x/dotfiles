@@ -4,9 +4,7 @@ See the above repository for updates as well as full license text. */
 /* Edit the color choices how you see fit */
 :root {
   --uc-icon-glow-primary: #b4befe;
-  --uc-icon-glow-secondary: #74c7ec;
-  --uc-icon-glow-hover-primary: #f38ba8;
-  --uc-icon-glow-hover-secondary: #f9e2af;
+  --uc-icon-glow-hover-primary: #cba6f7;
 }
 /* Make backgrounds transparent */
 .close-icon,
@@ -28,7 +26,7 @@ toolbarbutton#scrollbutton-down {
   background-color: transparent !important;
   border-color: transparent !important;
 }
-/* Glow effects on hover */
+/* Subtle single-pass lavender glow on hover (lighter on Intel HD 620) */
 .close-icon:hover,
 .urlbar-history-dropmarker:hover,
 #page-action-buttons > .urlbar-icon:hover,
@@ -43,8 +41,7 @@ toolbarbutton.scrollbutton-up:not([disabled]):hover,
 toolbarbutton.scrollbutton-down:not([disabled]):hover,
 toolbarbutton#scrollbutton-up:not([disabled]):hover,
 toolbarbutton#scrollbutton-down:not([disabled]):hover {
-  filter: drop-shadow(0 0 2px var(--uc-icon-glow-secondary))
-    drop-shadow(0 0 1px var(--uc-icon-glow-primary));
+  filter: drop-shadow(0 0 2px var(--uc-icon-glow-primary));
 }
 /* Active states and close window button hover state */
 .browser-toolbar
@@ -69,6 +66,5 @@ toolbarbutton.scrollbutton-up:active,
 toolbarbutton.scrollbutton-down:active,
 toolbarbutton#scrollbutton-up:active,
 toolbarbutton#scrollbutton-down:active {
-  filter: drop-shadow(0 0 2px var(--uc-icon-glow-hover-secondary))
-    drop-shadow(0 0 1px var(--uc-icon-glow-hover-primary));
+  filter: drop-shadow(0 0 2px var(--uc-icon-glow-hover-primary));
 }

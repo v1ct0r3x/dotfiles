@@ -208,148 +208,100 @@ user_pref("findbar.highlightAll", true);
 // Enter your scrolling overrides below this line:
 
 /****************************************************************************
- * START: MY OVERRIDES                                                      *
+ * PERSONAL OVERRIDES — ThinkPad Yoga 370 (i5-7300U / Intel HD 620 / 7.5 GiB)
+ * Stack: Arch Linux · Wayland · Hyprland · Betterfox (v152+)
  ****************************************************************************/
-// visit https://github.com/yokoffing/Betterfox/wiki/Common-Overrides
-// visit https://github.com/yokoffing/Betterfox/wiki/Optional-Hardening
-// Enter your personal overrides below this line:
 
-// PREF: revert back to Standard ETP
-user_pref("browser.contentblocking.category", "standard");
+/*** 1. CACHE & DISK ***/
+// Keep disk cache enabled and intact across restarts (reduces RAM/network churn)
+user_pref("browser.cache.disk.enable", true);
+user_pref("browser.cache.disk.capacity", 358400); // ~350 MiB cap
+user_pref("privacy.clearOnShutdown_v2.cache", false);
 
-// PREF: allow websites to ask you for your location
-user_pref("permissions.default.geo", 0);
+/*** 2. GRAPHICS & VIDEO (INTEL HD 620 / WAYLAND) ***/
+// Keep Skia glyph cache balanced (Betterfox sets 20; 5 is stock default)
+user_pref("gfx.content.skia-font-cache-size", 20);
+// Restore stock canvas cache size (256 vs Betterfox's 512) to spare shared iGPU RAM
+user_pref("gfx.canvas.accelerated.cache-size", 256);
+// Required for modern VA-API video decoding
+user_pref("media.rdd-process.enabled", true);
+// Kaby Lake HD 620 lacks AV1 hardware decode — force VP9/H.264 instead
+user_pref("media.av1.enabled", false);
+// Uncomment ONLY if about:support reports VA-API blocked (enabled by default for Intel):
+// user_pref("media.hardware-video-decoding.force-enabled", true);
+// Disable UI cosmetic animations
+user_pref("toolkit.cosmeticAnimations.enabled", false);
 
-// PREF: allow websites to ask you to receive site notifications
-user_pref("permissions.default.desktop-notification", 0);
+/*** 3. MEDIA BUFFERS ***/
+// Trim Betterfox's aggressive readahead buffer to 2 min ahead / 1 min resume
+user_pref("media.cache_readahead_limit", 120);
+user_pref("media.cache_resume_threshold", 60);
+// Trim Betterfox's 65536 (64 MB) in-memory media cache (use 32768 if streaming lags)
+user_pref("media.memory_cache_max_size", 16384);
 
-// PREF: restore Top Sites on New Tab page
-// user_pref("browser.newtabpage.activity-stream.feeds.topsites", false);
+/*** 4. PROCESSES, THROTTLING & TAB UNLOADING ***/
+// Keep site isolation enabled while trimming idle/same-origin process overhead
+user_pref("fission.autostart", true);
+user_pref("dom.ipc.processPrelaunch.fission.number", 1); // default: 3 spare processes
+user_pref("dom.ipc.processCount.webIsolated", 2);        // default: 4 per single origin
+// Ensure Linux tab unloading activates before heavy swap thrashing
+user_pref("browser.tabs.unloadOnLowMemory", true);
+user_pref("browser.tabs.min_inactive_duration_before_unload", 300000); // 5 min (default: 10 min)
+user_pref("browser.low_commit_space_threshold_percent", 15);           // default: 5% free RAM
+user_pref("browser.tabs.fadeOutUnloadedTabs", true);                   // visually dim unloaded tabs
+// Throttle background tabs and suppress idle parsing/autoplay
+user_pref("dom.min_background_timeout_value", 10000); // 10s
+user_pref("media.autoplay.default", 5);               // block autoplay audio/video
+user_pref("reader.parse-on-load.enabled", false);
+user_pref("accessibility.force_disabled", 1);
+user_pref("browser.places.interactions.enabled", false);
 
-// PREF: remove default Top Sites (Facebook, Twitter, etc.)
-// This does not block you from adding your own.
-// user_pref("browser.newtabpage.activity-stream.default.sites", "");
+/*** 5. NETWORK ***/
+user_pref("network.http.max-connections", 900);
+user_pref("network.predictor.enabled", false);
 
-// PREF: remove sponsored content on New Tab page
-user_pref("browser.newtabpage.activity-stream.showSponsoredTopSites", false); // Sponsored shortcuts
-user_pref("browser.newtabpage.activity-stream.feeds.section.topstories", false); // Recommended by Pocket
-user_pref("browser.newtabpage.activity-stream.showSponsored", false); // Sponsored Stories
-
-// PREF: enable container tabs
-user_pref("privacy.userContext.enabled", true);
-
-// PREF: disable Firefox Sync
-user_pref("identity.fxaccounts.enabled", false);
-
-// PREF: disable the Firefox View tour from popping up
-user_pref("browser.firefox-view.feature-tour", '{"screen":"","complete":true}');
-
-// PREF: hide site shortcut thumbnails on New Tab page
-user_pref("browser.newtabpage.activity-stream.feeds.topsites", false);
-
-// PREF: hide weather on New Tab page
-user_pref("browser.newtabpage.activity-stream.showWeather", false);
-
-// PREF: hide dropdown suggestions when clicking on the address bar
-user_pref("browser.urlbar.suggest.topsites", false);
-
-// PREF: ask whether to open or save new file types
-user_pref("browser.download.always_ask_before_handling_new_types", true);
-
-// PREF: enforce certificate pinning
-// [ERROR] MOZILLA_PKIX_ERROR_KEY_PINNING_FAILURE
-// 1 = allow user MiTM (such as your antivirus) (default)
-// 2 = strict
+/*** 6. ZERO-COST PRIVACY & SECURITY ***/
+// Enforce Strict ETP (note: toggle shield icon per-site if a login/player breaks)
+user_pref("browser.contentblocking.category", "strict");
+// Block location & notification prompt spam by default (allow per-site as needed)
+user_pref("permissions.default.geo", 2);
+user_pref("permissions.default.desktop-notification", 2);
+// Disable saved form/search autocomplete history (matches Betterfox baseline)
+user_pref("browser.formfill.enable", false);
+// Prevent WebRTC from enumerating LAN / Docker / VM bridge IPs
+user_pref("media.peerconnection.ice.default_address_only", true);
+user_pref("media.peerconnection.ice.proxy_only_if_behind_proxy", true);
+// HTTPS-Only mode without plaintext background fallback probes
+user_pref("dom.security.https_only_mode", true);
+user_pref("dom.security.https_only_mode_send_http_background_request", false);
+// Enforce certificate pinning
 user_pref("security.cert_pinning.enforcement_level", 2);
-
-// PREF: delete all browsing data on shutdown
+// Delete browsing history/downloads on shutdown while preserving cookies & disk cache
 user_pref("privacy.sanitize.sanitizeOnShutdown", true);
-user_pref("privacy.clearOnShutdown_v2.cache", true);
 user_pref("privacy.clearOnShutdown_v2.cookiesAndStorage", false);
 user_pref("privacy.clearOnShutdown_v2.browsingHistoryAndDownloads", true);
 user_pref("privacy.clearOnShutdown_v2.downloads", true); // [HIDDEN]
-user_pref("privacy.clearOnShutdown_v2.formdata", false);
-
-// PREF: after crashes or restarts, do not save extra session data
-// such as form content, scrollbar positions, and POST data
+user_pref("privacy.clearOnShutdown_v2.formdata", true);
+// Do not save extra session data (form content, scrollbars, POST data)
 user_pref("browser.sessionstore.privacy_level", 2);
 
-// PREF: re-enable search and form history
-// This is trivial if you're sanitizing after every session.
-user_pref("browser.formfill.enable", true);
-
-// PREF: disable Firefox logo
+/*** 7. USERCHROME / DOTFILES & UI ***/
+// Keep Catppuccin Mocha userChrome.css active
+user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
+// Enable container tabs
+user_pref("privacy.userContext.enabled", true);
+// Disable Firefox Sync
+user_pref("identity.fxaccounts.enabled", false);
+// Minimal New Tab page & URL bar
+user_pref("browser.firefox-view.feature-tour", '{"screen":"","complete":true}');
+user_pref("browser.newtabpage.activity-stream.feeds.topsites", false);
+user_pref("browser.newtabpage.activity-stream.showWeather", false);
 user_pref("browser.newtabpage.activity-stream.hideLogo", true);
-
-// PREF: reduce process count / disable site isolation (RAM tradeoff on low-RAM hardware)
-user_pref("fission.autostart", false);
-user_pref("dom.ipc.processCount", 2);
-
-// PREF: re-enable disk cache — trade a bit of SSD wear for much lower RAM use
-user_pref("browser.cache.disk.enable", true);
-user_pref("browser.cache.disk.capacity", 358400); // ~350MB, adjust to taste
-
-// PREF: let Firefox unload background tabs under memory pressure
-user_pref("browser.tabs.unloadOnLowMemory", true);
-
-// PREF: disable hardware video decoding process if not needed
-user_pref("media.rdd-process.enabled", false);
-
-// PREF: Disable accessibility services
-// Prevents external applications from hooking into Firefox. This is a known cause
-// of severe performance degradation and memory leaks. (Do not use if you need a screen reader).
-user_pref("accessibility.force_disabled", 1);
-
-// PREF: Stop parsing web pages for Reader Mode
-// By default, Firefox analyzes the text/DOM of every single page you load to see
-// if it should show the "Reader View" icon. Disabling this saves CPU cycles on every page load.
-user_pref("reader.parse-on-load.enabled", false);
-
-// PREF: Block all media autoplay (Audio & Video)
-// Prevents background tabs and heavy media sites from pre-loading and playing video resources.
-// 0 = Allow all, 1 = Block non-muted, 5 = Block all
-user_pref("media.autoplay.default", 5);
-
-// PREF: Disable cosmetic UI animations
-// Turns off tab loading animations, fullscreen transitions, and fading effects.
-// Saves minor CPU/GPU overhead and makes the browser feel instantly responsive.
-user_pref("toolkit.cosmeticAnimations.enabled", false);
-
-// PREF: Increase background tab throttling
-// Increases the minimum timer interval for inactive background tabs, heavily reducing
-// how much CPU power background websites can steal.
-user_pref("dom.min_background_timeout_value", 10000);
-
-// PREF: Force Firefox to free up dirty memory pages when minimized/idle (Windows/Linux)
-user_pref("memory.free_dirty_pages", true);
-
-// PREF: Enable hardware video decoding (VA-API) for lower CPU usage and thermals
-user_pref("media.ffmpeg.vaapi.enabled", true);
-user_pref("media.rdd-process.enabled", true); // Reverting previous override to allow hardware decoding
-
-// PREF: Enable WebRender compositing for smoother scrolling
-user_pref("gfx.webrender.all", true);
-user_pref("gfx.webrender.compositor", true);
-
-// PREF: Optimize process count for stability vs memory footprint
-user_pref("dom.ipc.processCount", 4);
-
-// PREF: Unload inactive background tabs after 5 minutes of inactivity (memory saver)
-user_pref("browser.tabs.min_inactive_duration_before_unload", 300000);
-
-// PREF: Scale down maximum concurrent network connections (saves memory/networking overhead)
-user_pref("network.http.max-connections", 900);
-
-// PREF: Disable network predictor to stop background calculations
-user_pref("network.predictor.enabled", false);
-
-// PREF: Increase Skia font cache to prevent re-rendering terminal/custom fonts on heavy pages
-user_pref("gfx.content.skia-font-cache-size", 80);
-
-// PREF: Disable widgets
 user_pref("browser.newtabpage.activity-stream.widgets.enabled", false);
-
-// PREF: Use vertical tabs
+user_pref("browser.urlbar.suggest.topsites", false);
+// Ask whether to open or save new file types
+user_pref("browser.download.always_ask_before_handling_new_types", true);
+// Use vertical tabs
 user_pref("sidebar.verticalTabs", true);
 user_pref("sidebar.verticalTabs.dragToPinPromo.dismissed", true);
 
