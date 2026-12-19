@@ -1,13 +1,12 @@
 return {
 	{
-		"iamcco/markdown-preview.nvim",
+		"sammaji/markdown-preview.nvim",
 		cmd = { "MarkdownPreviewToggle", "MarkdownPreview", "MarkdownPreviewStop" },
 		ft = { "markdown" },
-		-- Use npm or yarn here. pnpm's symlinking causes the msgpack-lite error.
-		build = "cd app && npm install",
-		init = function()
-			vim.g.mkdp_theme = "dark"
-		end,
+		opts = {
+			theme = "dark",
+			theme_css = vim.fn.expand("~/.config/nvim/mkdp-theme.css"),
+		},
 		keys = {
 			{
 				"<leader>mp",

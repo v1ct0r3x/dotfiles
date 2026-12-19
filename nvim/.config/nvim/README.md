@@ -160,4 +160,4 @@ A modular Neovim configuration tailored for **Mechatronics Engineering** (C, C++
 * **`brenoprata10/nvim-highlight-colors`** ([nvimcolorizer.lua](lua/plugins/nvimcolorizer.lua)) — Live color swatches in buffers and `blink.cmp` for CSS, Hex, and Tailwind.
 * **`mistweaverco/kulala.nvim`**, **`vim-dadbod-ui`**, **`folke/trouble.nvim`** ([fullstack.lua](lua/plugins/fullstack.lua)) — `.http` API client, SQL/DB browser, and workspace diagnostics panel.
 * **`selimacerbas/kitehost.nvim`** ([kitehost.lua](lua/plugins/kitehost.lua)) — Built-in live-reload static dev server.
-* **`MeanderingProgrammer/render-markdown.nvim` & `iamcco/markdown-preview.nvim`** ([rendermarkdown.lua](lua/plugins/rendermarkdown.lua), [markdownpreview.lua](lua/plugins/markdownpreview.lua)) — In-buffer and browser Markdown rendering.
+* **`MeanderingProgrammer/render-markdown.nvim` & `sammaji/markdown-preview.nvim`** ([rendermarkdown.lua](lua/plugins/rendermarkdown.lua), [markdownpreview.lua](lua/plugins/markdownpreview.lua), [mkdp-theme.css](mkdp-theme.css)) — In-buffer and browser Markdown rendering (Catppuccin Mocha Lavender theme).

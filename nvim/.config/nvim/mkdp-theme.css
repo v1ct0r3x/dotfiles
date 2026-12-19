@@ -1,0 +1,56 @@
+/* Catppuccin Latte (Lavender) - light fallback */
+:root {
+  color-scheme: light;
+  --radius: 0.625rem;
+  --background: #e6e9ef;
+  --foreground: #4c4f69;
+  --card: #eff1f5;
+  --card-foreground: #4c4f69;
+  --popover: #eff1f5;
+  --popover-foreground: #4c4f69;
+  --primary: #7287fd;
+  --primary-foreground: #eff1f5;
+  --secondary: #ccd0da;
+  --secondary-foreground: #4c4f69;
+  --muted: #e6e9ef;
+  --muted-foreground: #6c6f85;
+  --accent: #ccd0da;
+  --accent-foreground: #4c4f69;
+  --destructive: #d20f39;
+  --border: #bcc0cc;
+  --input: #bcc0cc;
+  --ring: #7287fd;
+  --chart-1: #7287fd;
+  --chart-2: #179299;
+  --chart-3: #8839ef;
+  --chart-4: #df8e1d;
+  --chart-5: #fe640b;
+}
+
+/* Catppuccin Mocha (Lavender) - dark theme */
+.dark {
+  color-scheme: dark;
+  --background: #181825;
+  --foreground: #cdd6f4;
+  --card: #1e1e2e;
+  --card-foreground: #cdd6f4;
+  --popover: #1e1e2e;
+  --popover-foreground: #cdd6f4;
+  --primary: #b4befe;
+  --primary-foreground: #1e1e2e;
+  --secondary: #313244;
+  --secondary-foreground: #cdd6f4;
+  --muted: #313244;
+  --muted-foreground: #a6adc8;
+  --accent: #45475a;
+  --accent-foreground: #cdd6f4;
+  --destructive: #f38ba8;
+  --border: #313244;
+  --input: #45475a;
+  --ring: #b4befe;
+  --chart-1: #b4befe;
+  --chart-2: #94e2d5;
+  --chart-3: #cba6f7;
+  --chart-4: #f9e2af;
+  --chart-5: #fab387;
+}
