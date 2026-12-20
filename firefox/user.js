@@ -246,7 +246,7 @@ user_pref("dom.ipc.processPrelaunch.fission.number", 1); // default: 3 spare pro
 user_pref("dom.ipc.processCount.webIsolated", 2);        // default: 4 per single origin
 // Ensure Linux tab unloading activates before heavy swap thrashing
 user_pref("browser.tabs.unloadOnLowMemory", true);
-user_pref("browser.tabs.min_inactive_duration_before_unload", 300000); // 5 min (default: 10 min)
+user_pref("browser.tabs.min_inactive_duration_before_unload", 1200000); // 20 min (default: 10 min)
 user_pref("browser.low_commit_space_threshold_percent", 15);           // default: 5% free RAM
 user_pref("browser.tabs.fadeOutUnloadedTabs", true);                   // visually dim unloaded tabs
 // Throttle background tabs and suppress idle parsing/autoplay
